@@ -1,0 +1,15 @@
+# Logs & temporary files
+*.log
+.DS_Store
+Thumbs.db
+
+# Editor & IDE artifacts
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Node / Package managers (if expanded later)
+node_modules/
+dist/
+build/

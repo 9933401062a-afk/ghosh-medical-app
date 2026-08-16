@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ghosh Medical — Chemist, Medical Devices & Skincare | Regent Place, Kolkata</title>
+  <meta name="description" content="Ghosh Medical is your trusted neighborhood pharmacy at Regent Place, NSC Bose Road, Kolkata 700040. Authentic medicines, Accu-Chek glucometers, nebulisers, L'Oréal skincare & express home delivery." />
+  
+  <!-- PWA Metadata & Theme -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#059669" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Ghosh Medical" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ==========================================================================
+       VIEW MODE SWITCHER BAR (CUSTOMER STOREFRONT ↔ PHARMACIST COUNTER)
+       ========================================================================== -->
+  <aside class="view-mode-bar no-print">
+    <div class="container" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.5rem;">
+      <div style="display:flex; align-items:center; gap:0.5rem;">
+        <span style="font-weight:700; color:#38bdf8;">🏪 Ghosh Medical Portal</span>
+        <span style="color:#64748b;">|</span>
+        <span style="font-size:0.75rem; color:#94a3b8;">140, 1/110 NSC Bose Rd, Kolkata 700040</span>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+        <div id="adminAuthStatusBar"></div>
+
+        <div class="mode-pills">
+          <button class="mode-pill active" data-mode="customer" onclick="switchView('customer')">
+            <span>🛒</span> Customer Storefront
+          </button>
+          <button class="mode-pill" data-mode="admin" onclick="switchView('admin')">
+            <span>⚙️</span> Pharmacist Desk
+          </button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==========================================================================
+       TOP ANNOUNCEMENT BAR
+       ========================================================================== -->
+  <aside class="top-announcement no-print" aria-label="Announcement">
+    <div class="container" style="display:flex; align-items:center; justify-content:space-between; width:100%;">
+      <div>
+        <span class="badge-pill">Express Delivery</span>
+        <span>🚀 30-Min Home Delivery across Regent Place, Azadgarh, NSC Bose Rd & Garia</span>
+      </div>
+      <div>
+        <span id="bannerLiveStatus">Open Now • 8:45 AM – 11:00 PM</span> | 
+        <span>📞 Hotline: <a href="tel:+918597420471">+91 85974 20471</a></span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==========================================================================
+       NAVIGATION HEADER
+       ========================================================================== -->
+  <header class="site-header no-print">
+    <div class="container">
+      <div class="nav-row">
+        <!-- Brand Identity -->
+        <div class="brand-group" onclick="switchView('customer')">
+          <div class="brand-symbol">
+            <span>+</span>
+          </div>
+          <div class="brand-text">
+            <h1>Ghosh Medical</h1>
+            <div class="brand-meta">
+              <span id="storeLiveStatus" class="live-indicator open">
+                <span class="pulse-dot"></span> Open Now • Closes 11:00 PM
+              </span>
+              <span>• Regent Place, Kolkata</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Header Search -->
+        <div class="header-search">
+          <div class="search-input-wrapper">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" class="live-search-input" placeholder="Search medicines, glucometer, nebuliser, L'Oréal..." aria-label="Search catalog" />
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="nav-actions">
+          <a href="tel:+918597420471" class="btn btn-outline btn-call">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            Call Store
+          </a>
+          
+          <button class="btn btn-whatsapp btn-whatsapp-header" onclick="openPrescriptionModal()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2z"/></svg>
+            WhatsApp Rx
+          </button>
+
+          <button class="btn btn-cart btn-pill" onclick="toggleCartDrawer()" aria-label="View Shopping Bag">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+            <span style="font-weight:700;">Bag</span>
+            <span class="cart-count" style="display:none;">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       VIEW CONTAINER 1: CUSTOMER STOREFRONT
+       ========================================================================== -->
+  <main id="customerView" class="no-print">
+    
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <h2>Your Neighborhood <span>Chemist & Healthcare Hub</span> in Regent Place</h2>
+            <p>
+              Serving Garia, Azadgarh, and South Kolkata with 100% genuine medicines, clinical diagnostics (Glucometers, Nebulisers), and curated L'Oréal skincare with express door-to-door delivery.
+            </p>
+
+            <div class="hero-stats-row">
+              <div class="hero-stat-card">
+                <span class="stat-icon">🏥</span>
+                <div class="stat-info">
+                  <strong>Est. 2018</strong>
+                  <span>8+ Yrs of Care</span>
+                </div>
+              </div>
+
+              <div class="hero-stat-card">
+                <span class="stat-icon">⚡</span>
+                <div class="stat-info">
+                  <strong>30-Min Delivery</strong>
+                  <span>Regent Park & Garia</span>
+                </div>
+              </div>
+
+              <div class="hero-stat-card">
+                <span class="stat-icon">🕒</span>
+                <div class="stat-info">
+                  <strong>8:45 AM – 11 PM</strong>
+                  <span>Open 7 Days a Week</span>
+                </div>
+              </div>
+
+              <div class="hero-stat-card">
+                <span class="stat-icon">🛡️</span>
+                <div class="stat-info">
+                  <strong>GST Registered</strong>
+                  <span>19BGDPM5497H1ZV</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-actions">
+              <button class="btn btn-primary btn-pill" onclick="scrollToCatalog()">
+                Browse Medicines & Catalog ↓
+              </button>
+              <button class="btn btn-outline btn-pill" onclick="openRefillModal()">
+                Set Monthly Pill Refill 🔔
+              </button>
+              <button class="btn btn-outline btn-pill" onclick="openOrderTracking()">
+                Track Latest Order 🚚
+              </button>
+            </div>
+          </div>
+
+          <!-- 1-Click Prescription Upload Card -->
+          <div class="hero-rx-card">
+            <div class="rx-icon-circle">📸</div>
+            <h3>Quick Prescription Order</h3>
+            <p>Have a doctor's slip? Upload a photo and our registered pharmacist will verify, pack, and dispatch your order.</p>
+            
+            <button class="btn btn-whatsapp rx-upload-trigger btn-pill" onclick="openPrescriptionModal()">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2z"/></svg>
+              Upload Rx & Order on WhatsApp
+            </button>
+
+            <div class="rx-features-list">
+              <span>✓ Verified Pharmacist</span>
+              <span>✓ Instant Bill & Tax Invoice</span>
+              <span>✓ Genuine Drugs</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Notification Banner for Active Refills -->
+    <div class="container" style="margin-top: 1rem;">
+      <div id="activeRefillsBanner" style="display: none;"></div>
+    </div>
+
+    <!-- Product Catalog & Search Section -->
+    <section id="catalogSection" class="catalog-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Explore Medicines & Health Supplies</h2>
+            <p>Browse prescription drugs, OTC remedies, glucometer strips, nebulisers, and skincare.</p>
+          </div>
+
+          <div style="max-width: 320px; width: 100%;">
+            <div class="search-input-wrapper">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="search" class="live-search-input" placeholder="Filter medicines..." aria-label="Filter products" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="category-nav-scroll">
+          <nav class="category-nav" aria-label="Product categories">
+            <button class="cat-pill active" data-category="all">
+              <span>✨</span> All Products
+            </button>
+            <button class="cat-pill" data-category="devices">
+              <span>🩺</span> Medical Devices & Diagnostics
+            </button>
+            <button class="cat-pill" data-category="medicines">
+              <span>💊</span> Prescription Medicines (Rx)
+            </button>
+            <button class="cat-pill" data-category="otc">
+              <span>🩹</span> OTC & First Aid
+            </button>
+            <button class="cat-pill" data-category="skincare">
+              <span>✨</span> L'Oréal & Skincare
+            </button>
+            <button class="cat-pill" data-category="wellness">
+              <span>🌿</span> Nutrition & Wellness
+            </button>
+          </nav>
+        </div>
+
+        <!-- Controls & Sorting Bar -->
+        <div class="catalog-controls">
+          <span id="resultsCount" class="results-count">Showing products...</span>
+
+          <div class="filter-sort-group">
+            <div class="select-wrapper">
+              <select id="sortProductsSelect" aria-label="Sort products by">
+                <option value="featured">Featured / Bestsellers</option>
+                <option value="rating">Top Rated (Customer Reviews)</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dynamic Product Grid -->
+        <div id="productsGrid" class="products-grid">
+          <!-- Rendered by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Specialized Spotlights -->
+    <section class="feature-spotlight-section">
+      <div class="container">
+        <div class="spotlight-grid">
+          <div class="spotlight-card devices-theme">
+            <div class="spotlight-header">
+              <h3>🩺 Medical Devices & Diagnostics Counter</h3>
+              <p>We stock authentic diagnostic equipment for chronic diabetes care, asthma relief, and daily vital tracking.</p>
+              <div class="spotlight-pill-list">
+                <span class="spotlight-pill">Accu-Chek Glucometers</span>
+                <span class="spotlight-pill">Omron BP Monitors</span>
+                <span class="spotlight-pill">Mesh Nebulisers</span>
+                <span class="spotlight-pill">Pulse Oximeters</span>
+                <span class="spotlight-pill">Vaporizers</span>
+              </div>
+            </div>
+            <button class="btn btn-outline btn-pill" onclick="state.activeCategory = 'devices'; renderProducts(); scrollToCatalog();">
+              View All Medical Devices →
+            </button>
+          </div>
+
+          <div class="spotlight-card refill-theme">
+            <div class="spotlight-header">
+              <h3>🔔 Automatic Monthly Pill Refills</h3>
+              <p>Never run out of essential blood pressure, diabetes, or thyroid tablets. Set a schedule and Ghosh Medical will remind you on time.</p>
+              <div class="spotlight-pill-list">
+                <span class="spotlight-pill">Thyronorm</span>
+                <span class="spotlight-pill">Glycomet / Metformin</span>
+                <span class="spotlight-pill">Telma-40</span>
+                <span class="spotlight-pill">Rosuvas</span>
+              </div>
+            </div>
+            <button class="btn btn-primary btn-pill" onclick="openRefillModal()">
+              Set Refill Reminder Now ⏰
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust & Credentials Section -->
+    <section class="trust-section">
+      <div class="container">
+        <div class="trust-grid">
+          <div class="credentials-card">
+            <div class="cred-title-row">
+              <div class="cred-icon">📜</div>
+              <div>
+                <h3>Verified Store Credentials</h3>
+                <p style="font-size:0.8rem; color:var(--text-muted);">Registered Chemist & Druggist under West Bengal Commercial Taxes</p>
+              </div>
+            </div>
+
+            <table class="cred-table">
+              <tbody>
+                <tr>
+                  <td>Trade Name</td>
+                  <td>Ghosh Medical</td>
+                </tr>
+                <tr>
+                  <td>GSTIN Identifier</td>
+                  <td><span class="gst-badge">19BGDPM5497H1ZV</span></td>
+                </tr>
+                <tr>
+                  <td>Business Entity</td>
+                  <td>Proprietary Concern (PAN: BGDPM5497H)</td>
+                </tr>
+                <tr>
+                  <td>Established Since</td>
+                  <td>2018 (8+ Years Serving Regent Place)</td>
+                </tr>
+                <tr>
+                  <td>Operational Hours</td>
+                  <td>8:45 AM – 11:00 PM (Monday to Sunday)</td>
+                </tr>
+                <tr>
+                  <td>Accepted Payments</td>
+                  <td>Cash, UPI (GPay, PhonePe, Paytm), Visa/Mastercard/RuPay</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+              <span style="font-size:0.75rem; background:var(--bg-surface-secondary); padding:0.3rem 0.6rem; border-radius:var(--radius-sm); color:var(--text-muted);">🔒 100% Genuine Medicine Sourcing</span>
+              <span style="font-size:0.75rem; background:var(--bg-surface-secondary); padding:0.3rem 0.6rem; border-radius:var(--radius-sm); color:var(--text-muted);">❄️ Temperature Controlled Storage</span>
+            </div>
+          </div>
+
+          <div class="reviews-card">
+            <div>
+              <div class="cred-title-row">
+                <div class="cred-icon" style="background:#fef3c7; color:#d97706;">⭐</div>
+                <div>
+                  <h3>Customer Feedback & Reputation</h3>
+                  <p style="font-size:0.8rem; color:var(--text-muted);">Aggregated local ratings from neighborhood patrons</p>
+                </div>
+              </div>
+
+              <div class="review-ratings-split">
+                <div class="rating-box justdial">
+                  <div class="rating-score">4.1</div>
+                  <div class="stars">★★★★☆</div>
+                  <div class="rating-label">Justdial (26 Verified Ratings)</div>
+                </div>
+                <div class="rating-box google">
+                  <div class="rating-score">3.6</div>
+                  <div class="stars">★★★½☆</div>
+                  <div class="rating-label">Google Maps (14 Reviews)</div>
+                </div>
+              </div>
+
+              <div class="customer-quotes">
+                “Good store with ample stock of medicines and well-behaved staff. Always reliable for late-night emergencies near Azadgarh.”
+              </div>
+            </div>
+
+            <div>
+              <button class="btn btn-outline" style="width:100%;" onclick="openReviewsModal()">
+                Rate Ghosh Medical on Google Maps ✍️
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Location Section -->
+    <section class="location-section">
+      <div class="container">
+        <div class="location-grid">
+          <div class="location-info">
+            <h3>📍 Store Location & Express Delivery Zones</h3>
+            <p>
+              Conveniently located on NSC Bose Road, right next to Azadgarh Post Office in Regent Place. We offer rapid home delivery within a 4 km radius.
+            </p>
+
+            <div class="delivery-pills-list">
+              <div class="delivery-pill-item">
+                <span>⚡</span>
+                <div>
+                  <strong>Azadgarh Post Office Area</strong>
+                  <div style="font-size:0.725rem; color:var(--text-muted);">15–20 mins (0.2 km)</div>
+                </div>
+              </div>
+
+              <div class="delivery-pill-item">
+                <span>⚡</span>
+                <div>
+                  <strong>Regent Place & NSC Bose Rd</strong>
+                  <div style="font-size:0.725rem; color:var(--text-muted);">15–25 mins (0.4 km)</div>
+                </div>
+              </div>
+
+              <div class="delivery-pill-item">
+                <span>⚡</span>
+                <div>
+                  <strong>Regent Park & Regent Estate</strong>
+                  <div style="font-size:0.725rem; color:var(--text-muted);">20–30 mins (1.0 km)</div>
+                </div>
+              </div>
+
+              <div class="delivery-pill-item">
+                <span>⚡</span>
+                <div>
+                  <strong>Kudghat Metro Station Area</strong>
+                  <div style="font-size:0.725rem; color:var(--text-muted);">25–35 mins (1.8 km)</div>
+                </div>
+              </div>
+
+              <div class="delivery-pill-item">
+                <span>⚡</span>
+                <div>
+                  <strong>Netaji Nagar & Ranikuthi</strong>
+                  <div style="font-size:0.725rem; color:var(--text-muted);">30–40 mins (2.2 km)</div>
+                </div>
+              </div>
+
+              <div class="delivery-pill-item">
+                <span>⚡</span>
+                <div>
+                  <strong>Garia 6 No. / Mahamayatala</strong>
+                  <div style="font-size:0.725rem; color:var(--text-muted);">35–45 mins (3.5 km)</div>
+                </div>
+              </div>
+            </div>
+
+            <a href="https://maps.google.com/?q=140+1/110+Netaji+Subhash+Chandra+Bose+Rd+Regent+Place+Kolkata+700040" target="_blank" rel="noopener" class="btn btn-primary btn-pill">
+              Get Directions on Google Maps 🗺️
+            </a>
+          </div>
+
+          <div class="map-card-mockup">
+            <div class="map-card-header">
+              <strong>Ghosh Medical — Route Guide</strong>
+              <span style="font-size:0.75rem; background:#059669; padding:0.2rem 0.5rem; border-radius:var(--radius-sm);">Kolkata 700040</span>
+            </div>
+            <div class="map-card-body">
+              <div class="route-step">
+                <div class="step-bullet">1</div>
+                <div class="step-desc">
+                  <strong>Landmark: Azadgarh Post Office</strong>
+                  <span>Located just 50 meters away along 3/1 Azad Garh link road.</span>
+                </div>
+              </div>
+
+              <div class="route-step">
+                <div class="step-bullet">2</div>
+                <div class="step-desc">
+                  <strong>Main Artery: Netaji Subhash Chandra Bose Road</strong>
+                  <span>Address: 140, 1/110 NSC Bose Road, Regent Place. Easy pedestrian and bike parking.</span>
+                </div>
+              </div>
+
+              <div class="route-step">
+                <div class="step-bullet">3</div>
+                <div class="step-desc">
+                  <strong>Transit Connectivity</strong>
+                  <span>Easily reachable from Kudghat Metro (Netaji Station) or Ranikuthi Auto Stand.</span>
+                </div>
+              </div>
+
+              <div style="margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border-subtle); display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-size:0.8rem; font-weight:600; color:var(--text-muted);">📞 Counter Inquiries:</span>
+                <a href="tel:+918597420471" style="font-size:0.875rem; font-weight:700; color:var(--brand-primary);">+91 85974 20471</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================================================
+       VIEW CONTAINER 2: PHARMACIST / ADMIN COUNTER PORTAL
+       ========================================================================== -->
+  <section id="adminView" class="admin-view-container no-print">
+    <div class="container">
+      <div class="admin-header-row">
+        <div>
+          <h2 style="font-family:var(--font-heading); font-size:1.85rem; font-weight:800; color:var(--text-main);">
+            🏪 Pharmacist Counter & Management Desk
+          </h2>
+          <p style="font-size:0.9rem; color:var(--text-muted);">
+            Manage Ghosh Medical live counter orders, patient prescriptions, inventory pricing, and stock status.
+          </p>
+        </div>
+
+        <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+          <button class="btn btn-primary btn-pill" onclick="openAddProductModal()">
+            ➕ Add New Medicine / Product
+          </button>
+          <button class="btn btn-outline btn-pill" onclick="resetToDefaultCatalog()">
+            🔄 Reset Catalog to Default
+          </button>
+          <button class="btn btn-outline btn-pill" onclick="switchView('customer')">
+            ← Back to Storefront
+          </button>
+        </div>
+      </div>
+
+      <!-- Real-Time Metrics -->
+      <div class="admin-stats-grid">
+        <div class="admin-stat-box">
+          <span class="title">Total Orders Value</span>
+          <span id="adminTotalRevenue" class="val" style="color:var(--brand-primary);">₹0</span>
+        </div>
+        <div class="admin-stat-box">
+          <span class="title">Total Customer Orders</span>
+          <span id="adminTotalOrders" class="val">0</span>
+        </div>
+        <div class="admin-stat-box">
+          <span class="title">Catalog Product Count</span>
+          <span id="adminTotalProducts" class="val">0</span>
+        </div>
+        <div class="admin-stat-box">
+          <span class="title">Live Inventory Stock</span>
+          <span id="adminInStockCount" class="val" style="font-size:1.45rem; color:#0284c7;">Active</span>
+        </div>
+      </div>
+
+      <!-- Admin Tabs Navigation -->
+      <div class="admin-tabs">
+        <button class="admin-tab-btn active" data-tab="orders" onclick="switchAdminTab('orders')">
+          📦 Incoming Orders & Prescriptions (${state.orders.length})
+        </button>
+        <button class="admin-tab-btn" data-tab="inventory" onclick="switchAdminTab('inventory')">
+          💊 Inventory & Product Manager (${state.products.length})
+        </button>
+        <button class="admin-tab-btn" data-tab="analytics" onclick="switchAdminTab('analytics')">
+          📊 Store Analytics & GST Summary
+        </button>
+      </div>
+
+      <!-- TAB 1: ORDERS & PRESCRIPTIONS TABLE -->
+      <div id="adminOrdersSection" class="admin-table-card">
+        <div class="admin-table-header-bar">
+          <strong style="font-size:1rem; color:var(--text-main);">Live Orders Queue (Regent Place / Azadgarh / Garia)</strong>
+          <span style="font-size:0.8rem; color:var(--text-muted);">Real-time dispatch status linked to customer tracking</span>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Patient / Customer</th>
+                <th>Items & Prescription</th>
+                <th>Amount</th>
+                <th>Current Status</th>
+                <th>Update Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminOrdersTableBody">
+              <!-- Rendered by app.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 2: INVENTORY & PRODUCT MANAGER -->
+      <div id="adminInventorySection" class="admin-table-card" style="display:none;">
+        <div class="admin-table-header-bar">
+          <div style="display:flex; align-items:center; gap:1rem; flex:1; max-width:480px;">
+            <div class="search-input-wrapper" style="width:100%;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="search" class="form-input" style="padding-left:2.4rem;" placeholder="Filter inventory..." oninput="state.searchQuery=this.value; renderAdminInventoryTable();" />
+            </div>
+          </div>
+          <button class="btn btn-primary btn-pill" onclick="openAddProductModal()">
+            ➕ Add Medicine
+          </button>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Image</th>
+                <th>Medicine / Product Details</th>
+                <th>Category</th>
+                <th>Price & MRP</th>
+                <th>Stock Status</th>
+                <th>Rx Type</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminInventoryTableBody">
+              <!-- Rendered by app.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 3: STORE ANALYTICS & GST SUMMARY -->
+      <div id="adminAnalyticsSection" class="admin-table-card" style="display:none; padding:2rem;">
+        <h3 style="font-family:var(--font-heading); font-size:1.35rem; font-weight:800; margin-bottom:1rem;">
+          📊 Commercial Tax & Counter Metrics Summary
+        </h3>
+        <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:1.5rem;">
+          GSTIN: <strong>19BGDPM5497H1ZV</strong> • Sole Proprietorship Registered under West Bengal Commercial Taxes
+        </p>
+
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:1.5rem;">
+          <div style="background:var(--bg-surface-secondary); padding:1.25rem; border-radius:var(--radius-lg); border:1px solid var(--border-subtle);">
+            <h4 style="font-size:0.95rem; font-weight:700; margin-bottom:0.75rem;">Category Sales Performance</h4>
+            <div style="display:flex; justify-content:space-between; margin-bottom:0.4rem; font-size:0.85rem;">
+              <span>Prescription Drugs (Rx)</span>
+              <strong>42%</strong>
+            </div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:0.4rem; font-size:0.85rem;">
+              <span>Medical Devices (Glucometer/Nebuliser)</span>
+              <strong>28%</strong>
+            </div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:0.4rem; font-size:0.85rem;">
+              <span>L'Oréal & Skincare</span>
+              <strong>18%</strong>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:0.85rem;">
+              <span>OTC & Wellness</span>
+              <strong>12%</strong>
+            </div>
+          </div>
+
+          <div style="background:var(--bg-surface-secondary); padding:1.25rem; border-radius:var(--radius-lg); border:1px solid var(--border-subtle);">
+            <h4 style="font-size:0.95rem; font-weight:700; margin-bottom:0.75rem;">👥 Registered Pharmacist & Staff Roster</h4>
+            <div id="adminStaffRosterList" style="display:flex; flex-direction:column; gap:0.4rem; max-height:160px; overflow-y:auto; margin-bottom:0.85rem;">
+              <!-- Rendered by app.js -->
+            </div>
+            <button class="btn btn-primary btn-pill" style="font-size:0.8rem; padding:0.4rem 0.8rem; width:100%;" onclick="openAdminLoginModal('register')">
+              ➕ Register Another Staff Member
+            </button>
+          </div>
+
+          <div style="background:var(--bg-surface-secondary); padding:1.25rem; border-radius:var(--radius-lg); border:1px solid var(--border-subtle);">
+            <h4 style="font-size:0.95rem; font-weight:700; margin-bottom:0.75rem;">Fast Action Tools</h4>
+            <div style="display:flex; flex-direction:column; gap:0.5rem;">
+              <button class="btn btn-outline" style="text-align:left; justify-content:flex-start;" onclick="switchAdminTab('inventory'); openAddProductModal();">
+                ➕ Add New Medicine to Counter
+              </button>
+              <button class="btn btn-outline" style="text-align:left; justify-content:flex-start;" onclick="viewOrderInvoice(state.orders[0]?.id)">
+                🧾 Generate Sample GST Tax Invoice
+              </button>
+              <a href="https://wa.me/918597420471" target="_blank" class="btn btn-whatsapp" style="text-align:left; justify-content:flex-start;">
+                💬 Open Store WhatsApp Desk (+91 85974 20471)
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       FOOTER
+       ========================================================================== -->
+  <footer class="site-footer no-print">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h4>Ghosh Medical</h4>
+          <p>
+            Your trusted neighborhood chemist and healthcare store in Regent Place, Kolkata. Quality medicines, medical devices, L'Oréal cosmetics, and home delivery.
+          </p>
+          <div style="font-size:0.8rem; color:#64748b;">
+            GSTIN: <strong>19BGDPM5497H1ZV</strong><br />
+            PAN Ref: BGDPM5497H
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h5>Quick Categories</h5>
+          <ul class="footer-links">
+            <li><a href="#catalogSection" onclick="switchView('customer'); state.activeCategory='medicines'; renderProducts();">Prescription Medicines</a></li>
+            <li><a href="#catalogSection" onclick="switchView('customer'); state.activeCategory='devices'; renderProducts();">Glucometers & Nebulisers</a></li>
+            <li><a href="#catalogSection" onclick="switchView('customer'); state.activeCategory='otc'; renderProducts();">OTC & First Aid</a></li>
+            <li><a href="#catalogSection" onclick="switchView('customer'); state.activeCategory='skincare'; renderProducts();">L'Oréal & Skincare</a></li>
+            <li><a href="#catalogSection" onclick="switchView('customer'); state.activeCategory='wellness'; renderProducts();">Nutrition & Diapers</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Patient Services</h5>
+          <ul class="footer-links">
+            <li><a href="#" onclick="openPrescriptionModal(); return false;">Upload Prescription</a></li>
+            <li><a href="#" onclick="openRefillModal(); return false;">Monthly Pill Refill</a></li>
+            <li><a href="#" onclick="openOrderTracking(); return false;">Live Order Tracking</a></li>
+            <li><a href="tel:+918597420471">Emergency Order Call</a></li>
+            <li><a href="#" onclick="switchView('admin'); return false;">Pharmacist Portal</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Store Location & Hours</h5>
+          <p style="font-size:0.825rem; line-height:1.6; margin-bottom:0.75rem;">
+            140, 1/110, NSC Bose Rd, Regent Place (Near Azadgarh Post Office), Kolkata 700040
+          </p>
+          <p style="font-size:0.825rem; line-height:1.6;">
+            <strong>Hours:</strong> 8:45 AM – 11:00 PM Daily<br />
+            <strong>Hotline:</strong> +91 85974 20471
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Ghosh Medical (Regent Place, Kolkata). All rights reserved.</span>
+        <span>Registered Sole Proprietorship • GST Compliant</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       MOBILE BOTTOM NAV BAR
+       ========================================================================== -->
+  <nav class="mobile-bottom-bar no-print" aria-label="Mobile Navigation">
+    <div class="mobile-nav-items">
+      <button class="mobile-nav-btn active" onclick="switchView('customer'); window.scrollTo({top:0, behavior:'smooth'})">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Home</span>
+      </button>
+
+      <button class="mobile-nav-btn" onclick="switchView('customer'); scrollToCatalog()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10M6 10h10"/></svg>
+        <span>Catalog</span>
+      </button>
+
+      <button class="mobile-nav-btn" onclick="openPrescriptionModal()" style="color:var(--brand-whatsapp);">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2z"/></svg>
+        <span>Upload Rx</span>
+      </button>
+
+      <button class="mobile-nav-btn" onclick="toggleCartDrawer()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+        <span>Bag</span>
+        <span class="cart-count" style="display:none; position:absolute; top:2px; right:14px; font-size:0.6rem; min-width:16px; height:16px;">0</span>
+      </button>
+
+      <button class="mobile-nav-btn" onclick="switchView('admin')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span>Desk</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==========================================================================
+       MODALS & DIALOGS
+       ========================================================================== -->
+
+  <!-- 1. ADMIN DESK SECURE LOGIN & REGISTER MODAL -->
+  <div id="adminLoginModal" class="modal-overlay no-print">
+    <div class="modal-card auth-card">
+      <div class="modal-header">
+        <h3>🔐 Pharmacist Desk Portal</h3>
+        <button class="modal-close-btn" onclick="closeAllModals()" aria-label="Close dialog">&times;</button>
+      </div>
+      <div class="modal-body">
+        <!-- Auth Tabs: Sign In ↔ Register -->
+        <div class="auth-tabs">
+          <button class="auth-tab-btn active" data-tab="login" onclick="switchAuthTab('login')">
+            🔒 Staff Sign In
+          </button>
+          <button class="auth-tab-btn" data-tab="register" onclick="switchAuthTab('register')">
+            ➕ Register New Staff
+          </button>
+        </div>
+
+        <!-- FORM 1: SIGN IN -->
+        <div id="authLoginFormWrap">
+          <div class="auth-banner-info">
+            <span>🛡️</span>
+            <div>
+              <strong>Staff Sign In</strong><br />
+              <span>Ghosh Medical Staff & Counter Pharmacist</span>
+            </div>
+          </div>
+
+          <form onsubmit="handleAdminLogin(event)">
+            <div class="form-group">
+              <label class="form-label" for="adminPhoneInput">Registered Mobile Number *</label>
+              <input type="tel" id="adminPhoneInput" class="form-input" placeholder="e.g. 8597420471" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="adminPassInput">Security Password *</label>
+              <div class="password-input-wrap">
+                <input type="password" id="adminPassInput" class="form-input" placeholder="Enter password" required />
+                <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility('adminPassInput', this)" aria-label="Toggle password visibility">👁️</button>
+              </div>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.25rem; font-size:0.8rem;">
+              <label style="display:flex; align-items:center; gap:0.4rem; cursor:pointer;">
+                <input type="checkbox" id="adminRememberMe" checked />
+                <span>Remember this device</span>
+              </label>
+              <button type="button" style="background:transparent; border:none; color:var(--brand-primary); font-weight:700; cursor:pointer; text-decoration:underline;" onclick="simulateWhatsAppPasswordReset()">
+                Reset via WhatsApp OTP
+              </button>
+            </div>
+
+            <div style="background:#f8fafc; padding:0.6rem; border-radius:var(--radius-md); border:1px solid #e2e8f0; font-size:0.75rem; color:#64748b; margin-bottom:1.25rem;">
+              🔑 <strong>Default Master Staff Account:</strong><br />
+              Phone: <code style="color:#059669; font-weight:700;">8597420471</code> | Password: <code style="color:#059669; font-weight:700;">Ghosh@2026</code>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%; padding:0.85rem; font-size:0.95rem;">
+              Authenticate & Open Desk 🔓
+            </button>
+          </form>
+        </div>
+
+        <!-- FORM 2: REGISTER NEW STAFF -->
+        <div id="authRegisterFormWrap" style="display:none;">
+          <div class="auth-banner-info" style="background:#f0f9ff; border-color:#bae6fd; color:#0369a1;">
+            <span>➕</span>
+            <div>
+              <strong>Register New Pharmacist / Staff</strong><br />
+              <span>Create credentials for Ghosh Medical counter team</span>
+            </div>
+          </div>
+
+          <form onsubmit="handleAdminRegister(event)">
+            <div class="form-group">
+              <label class="form-label" for="regFullName">Pharmacist / Staff Full Name *</label>
+              <input type="text" id="regFullName" class="form-input" placeholder="e.g. Debanjan Ghosh / Priya Roy" required />
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="regPhone">Mobile Number (10 Digits) *</label>
+                <input type="tel" id="regPhone" class="form-input" placeholder="e.g. 9830012345" pattern="[0-9]{10}" title="10-digit mobile number" required />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="regRole">Designation / Role *</label>
+                <select id="regRole" class="form-select">
+                  <option value="Chief Pharmacist & Owner">Chief Pharmacist & Owner</option>
+                  <option value="Registered Counter Pharmacist" selected>Registered Counter Pharmacist</option>
+                  <option value="Inventory & Stock Manager">Inventory & Stock Manager</option>
+                  <option value="Express Delivery Dispatcher">Express Delivery Dispatcher</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="regStorePin">Store Authorization PIN *</label>
+              <input type="password" id="regStorePin" class="form-input" placeholder="Enter Store PIN (Default: 1234)" required />
+              <span style="font-size:0.725rem; color:var(--text-muted); display:block; margin-top:2px;">Prevents unauthorized registrations. Store Default PIN is <code>1234</code></span>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="regPassword">Create Password *</label>
+                <input type="password" id="regPassword" class="form-input" minlength="6" placeholder="Min 6 characters" required />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="regConfirmPassword">Confirm Password *</label>
+                <input type="password" id="regConfirmPassword" class="form-input" minlength="6" placeholder="Re-type password" required />
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%; padding:0.85rem; font-size:0.95rem; margin-top:0.5rem;">
+              Complete Registration & Sign In 🚀
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. CHANGE PASSWORD MODAL -->
+  <div id="changePasswordModal" class="modal-overlay no-print">
+    <div class="modal-card auth-card">
+      <div class="modal-header">
+        <h3>🔑 Update Admin Password</h3>
+        <button class="modal-close-btn" onclick="closeAllModals()" aria-label="Close dialog">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="changePassForm" onsubmit="handleChangePasswordSubmit(event)">
+          <div class="form-group">
+            <label class="form-label" for="currPassword">Current Password *</label>
+            <input type="password" id="currPassword" class="form-input" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="newPassword">New Password (Min 6 chars) *</label>
+            <input type="password" id="newPassword" class="form-input" minlength="6" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="confirmNewPassword">Confirm New Password *</label>
+            <input type="password" id="confirmNewPassword" class="form-input" minlength="6" required />
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%; padding:0.85rem; margin-top:0.5rem;">
+            Save New Password
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. PRODUCT ADD / EDIT MODAL (ADMIN) -->
+  <div id="productEditModal" class="modal-overlay no-print">
+    <div class="modal-card large">
+      <div class="modal-header">
+        <h3 id="productModalTitle">Add New Medicine / Product</h3>
+        <button class="modal-close-btn" onclick="closeAllModals()" aria-label="Close dialog">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="productForm" onsubmit="handleProductFormSubmit(event)">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="prodName">Medicine / Product Name *</label>
+              <input type="text" id="prodName" class="form-input" placeholder="e.g. Amlokind-AT Tablet (Amlodipine + Atenolol)" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="prodCategory">Category *</label>
+              <select id="prodCategory" class="form-select">
+                <option value="medicines">Prescription Medicines (Rx)</option>
+                <option value="devices">Medical Devices & Diagnostics</option>
+                <option value="otc">OTC & First Aid</option>
+                <option value="skincare">L'Oréal & Skincare</option>
+                <option value="wellness">Personal & Wellness</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="prodBrand">Brand / Manufacturer *</label>
+              <input type="text" id="prodBrand" class="form-input" placeholder="e.g. Mankind Pharma" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="prodTag">Badge Tag (Optional)</label>
+              <input type="text" id="prodTag" class="form-input" placeholder="e.g. Bestseller, Doctor Pick, High Demand" />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="prodPrice">Selling Price (₹) *</label>
+              <input type="number" id="prodPrice" class="form-input" min="1" placeholder="e.g. 145" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="prodMrp">MRP (₹) *</label>
+              <input type="number" id="prodMrp" class="form-input" min="1" placeholder="e.g. 170" required />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="prodInStock">Stock Status *</label>
+              <select id="prodInStock" class="form-select">
+                <option value="true">● In Stock (Ample Supply)</option>
+                <option value="false">○ Out of Stock</option>
+              </select>
+            </div>
+
+            <div class="form-group" style="display:flex; align-items:center; padding-top:1.4rem;">
+              <label style="display:flex; align-items:center; gap:0.5rem; cursor:pointer; font-size:0.875rem;">
+                <input type="checkbox" id="prodRxRequired" />
+                <span style="font-weight:700; color:#dc2626;">Prescription (Rx) Required</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="prodSpecs">Generic Salt & Specifications *</label>
+            <input type="text" id="prodSpecs" class="form-input" placeholder="e.g. Strip of 15 Tablets • Salt: Amlodipine 5mg + Atenolol 50mg" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="prodDesc">Usage & Description</label>
+            <textarea id="prodDesc" class="form-textarea" placeholder="Indication, dosage warning, storage instructions..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="prodImage">Image URL (Optional)</label>
+            <input type="url" id="prodImage" class="form-input" placeholder="https://... (Leave blank for automatic placeholder)" />
+          </div>
+
+          <div style="display:flex; gap:0.75rem; margin-top:1.5rem;">
+            <button type="submit" class="btn btn-primary" style="flex:1; padding:0.85rem;">
+              Save & Update Catalog
+            </button>
+            <button type="button" class="btn btn-outline" onclick="closeAllModals()">
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. PRINTABLE GST TAX INVOICE MODAL -->
+  <div id="invoiceModal" class="modal-overlay">
+    <div class="modal-card large" style="max-width:840px;">
+      <div class="modal-header no-print">
+        <h3>GST Tax Invoice</h3>
+        <div style="display:flex; gap:0.5rem;">
+          <button class="btn btn-primary btn-pill" onclick="window.print()">
+            🖨️ Print / Save PDF
+          </button>
+          <button class="modal-close-btn" onclick="closeAllModals()" aria-label="Close dialog">&times;</button>
+        </div>
+      </div>
+      <div class="modal-body" id="invoiceModalContent">
+        <!-- Rendered by app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. LIVE 30-MIN ORDER TRACKING MODAL -->
+  <div id="trackingModal" class="modal-overlay no-print">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Live Order Tracking</h3>
+        <button class="modal-close-btn" onclick="closeAllModals()" aria-label="Close dialog">&times;</button>
+      </div>
+      <div class="modal-body" id="trackingModalContent">
+        <!-- Rendered by app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. PRESCRIPTION UPLOAD MODAL -->
+  <div id="prescriptionModal" class="modal-overlay no-print">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Upload Prescription & Order</h3>
+        <button class="modal-close-btn" onclick="closeAllModals()" aria-label="Close dialog">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form onsubmit="handlePrescriptionSubmit(event)">
+          <div id="rxDropzone" class="dropzone">
+            <input type="file" id="rxFileInput" accept="image/*,.pdf" style="display:none;" />
+            <div style="font-size: 2rem; margin-bottom: 0.35rem;">📷</div>
+            <strong style="font-size: 0.95rem; display:block; color:var(--text-main); margin-bottom: 0.2rem;">Tap to take photo or choose file</strong>
+            <span style="font-size: 0.775rem; color:var(--text-muted);">Supports PNG, JPG, JPEG & PDF (Max 10MB)</span>
+            
+            <div id="rxPreview" class="dropzone-preview">
+              <img id="rxPreviewImg" src="" alt="Prescription preview" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="rxPatientName">Patient Full Name *</label>
+            <input type="text" id="rxPatientName" class="form-input" placeholder="e.g. Sourav Mukherjee" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="rxPatientPhone">Contact / WhatsApp Number *</label>
+            <input type="tel" id="rxPatientPhone" class="form-input" placeholder="e.g. 98300 12345" pattern="[0-9]{10}" title="10-digit mobile number" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="rxAddress">Delivery Address *</label>
+            <input type="text" id="rxAddress" class="form-input" placeholder="Flat No, Building, Street Name" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="rxLandmark">Neighborhood / Landmark *</label>
+            <select id="rxLandmark" class="form-select">
+              <option value="Azadgarh (Near Post Office)">Azadgarh (Near Post Office)</option>
+              <option value="Regent Place / NSC Bose Rd">Regent Place / NSC Bose Rd</option>
+              <option value="Regent Park / Regent Estate">Regent Park / Regent Estate</option>
+              <option value="Kudghat Metro Station Area">Kudghat Metro Station Area</option>
+              <option value="Netaji Nagar / Ranikuthi">Netaji Nagar / Ranikuthi</option>
+              <option value="Garia 6 No. / Mahamayatala">Garia 6 No. / Mahamayatala</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Delivery Mode</label>
+            <div style="display:flex; gap:1.5rem; font-size:0.875rem;">
+              <label style="display:flex; align-items:center; gap:0.4rem; cursor:pointer;">
+                <input type="radio" name="rxOrderType" value="Express Home Delivery" checked />
+                <span>🚚 Home Delivery (30-45 mins)</span>
+              </label>
+              <label style="display:flex; align-items:center; gap:0.4rem; cursor:pointer;">
+                <input type="radio" name="rxOrderType" value="Store Pickup" />
+                <span>🏪 Pickup at Counter</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="rxNotes">Specific Instructions / Duration (Optional)</label>
+            <textarea id="rxNotes" class="form-textarea" placeholder="e.g. Please provide 1-month supply. Call me before substituting generic brands."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-whatsapp" style="width:100%; padding:0.85rem; font-size:0.95rem;">
+            Send Prescription to WhatsApp (+91 85974 20471) 💬
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. SHOPPING CART DRAWER -->
+  <div id="cartDrawerOverlay" class="cart-drawer-overlay no-print" onclick="if(event.target===this) closeCartDrawer()">
+    <div class="cart-drawer">
+      <div class="cart-drawer-header">
+        <h3>Shopping Bag</h3>
+        <button class="modal-close-btn" onclick="closeCartDrawer()" aria-label="Close drawer">&times;</button>
+      </div>
+      <div id="cartDrawerBody" class="cart-drawer-body">
+        <!-- Filled by app.js -->
+      </div>
+      <div id="cartDrawerFooter" class="cart-drawer-footer">
+        <!-- Filled by app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. CHECKOUT MODAL -->
+  <div id="checkoutModal" class="modal-overlay no-print">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Confirm Order Details</h3>
+        <button class="modal-close-btn" onclick="closeAllModals()" aria-label="Close dialog">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="checkoutSummary"></div>
+
+        <form onsubmit="handleCheckoutSubmit(event)">
+          <div class="form-group">
+            <label class="form-label" for="checkoutName">Full Name *</label>
+            <input type="text" id="checkoutName" class="form-input" placeholder="e.g. Ananya Das" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="checkoutPhone">Phone Number (for Delivery Boy call) *</label>
+            <input type="tel" id="checkoutPhone" class="form-input" placeholder="e.g. 98301 98765" pattern="[0-9]{10}" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="checkoutAddress">Delivery Address & Landmark *</label>
+            <textarea id="checkoutAddress" class="form-textarea" placeholder="e.g. 45/2 Regent Place, 2nd Floor, Near Azadgarh Club, Kolkata 700040" required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Payment Method</label>
+            <div style="display:flex; flex-direction:column; gap:0.5rem; font-size:0.875rem;">
+              <label style="display:flex; align-items:center; gap:0.5rem; padding:0.5rem; border:1px solid var(--border-subtle); border-radius:var(--radius-md); cursor:pointer;">
+                <input type="radio" name="paymentMethod" value="Cash on Delivery" checked />
+                <span>💵 Cash on Delivery (COD)</span>
+              </label>
+              <label style="display:flex; align-items:center; gap:0.5rem; padding:0.5rem; border:1px solid var(--border-subtle); border-radius:var(--radius-md); cursor:pointer;">
+                <input type="radio" name="paymentMethod" value="UPI / PhonePe / GPay on Delivery" />
+                <span>📱 UPI / PhonePe / Google Pay / QR Scanner</span>
+              </label>
+              <label style="display:flex; align-items:center; gap:0.5rem; padding:0.5rem; border:1px solid var(--border-subtle); border-radius:var(--radius-md); cursor:pointer;">
+                <input type="radio" name="paymentMethod" value="Card Swipe on Delivery (POS Machine)" />
+                <span>💳 Card Swipe on Delivery (Visa / Mastercard / RuPay)</span>
+              </label>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%; padding:0.85rem; font-size:0.95rem; margin-top:1rem;">
+            Confirm & Dispatch Order
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9. MONTHLY REFILL REMINDER MODAL -->
+  <div id="refillModal" class="modal-overlay no-print">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Schedule Monthly Pill Refill</h3>
+        <button class="modal-close-btn" onclick="closeAllModals()" aria-label="Close dialog">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:0.875rem; color:var(--text-muted); margin-bottom:1.25rem;">
+          Keep chronic medications (Diabetes, Blood Pressure, Thyroid, Cholesterol) stocked without missing a dose.
+        </p>
+
+        <form onsubmit="handleRefillSubmit(event)">
+          <div class="form-group">
+            <label class="form-label" for="refillMedName">Medication Name(s) *</label>
+            <input type="text" id="refillMedName" class="form-input" placeholder="e.g. Thyronorm 50mcg + Glycomet GP1" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="refillPatient">Patient Name *</label>
+            <input type="text" id="refillPatient" class="form-input" placeholder="e.g. Bimal Ghosh" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="refillPhone">WhatsApp Number for Reminder *</label>
+            <input type="tel" id="refillPhone" class="form-input" placeholder="e.g. 98311 23456" pattern="[0-9]{10}" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="refillDays">Refill Frequency *</label>
+            <select id="refillDays" class="form-select">
+              <option value="30">Every 30 Days (1 Month Supply)</option>
+              <option value="15">Every 15 Days</option>
+              <option value="60">Every 60 Days (2 Months Supply)</option>
+              <option value="90">Every 90 Days (Quarterly Supply)</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%; padding:0.85rem; font-size:0.95rem;">
+            Activate Refill Schedule 🔔
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 10. GOOGLE REVIEW PROMPT MODAL -->
+  <div id="reviewsModal" class="modal-overlay no-print">
+    <div class="modal-card" style="text-align:center;">
+      <div class="modal-header">
+        <h3>Support Your Local Pharmacy</h3>
+        <button class="modal-close-btn" onclick="closeAllModals()" aria-label="Close dialog">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div style="font-size:3rem; margin-bottom:0.5rem;">⭐</div>
+        <h4 style="font-family:var(--font-heading); font-size:1.25rem; font-weight:700; margin-bottom:0.5rem;">Help Ghosh Medical Grow</h4>
+        <p style="font-size:0.875rem; color:var(--text-muted); margin-bottom:1.5rem;">
+          Your feedback helps neighbors in Regent Place & Azadgarh discover genuine medicines and quick home delivery.
+        </p>
+
+        <div style="display:flex; flex-direction:column; gap:0.75rem;">
+          <a href="https://maps.google.com/?q=Ghosh+Medical+Regent+Place+Kolkata" target="_blank" rel="noopener" class="btn btn-primary btn-pill" style="padding:0.85rem;">
+            Write a 5-Star Review on Google Maps ⭐
+          </a>
+          <a href="https://www.justdial.com/Kolkata/Ghosh-Medical" target="_blank" rel="noopener" class="btn btn-outline btn-pill" style="padding:0.85rem;">
+            View Justdial Reviews (4.1/5)
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 11. CONFIRMATION DIALOG -->
+  <div id="confirmationModal" class="modal-overlay no-print">
+    <div class="modal-card" style="text-align:center;">
+      <div class="modal-body" style="padding:2.5rem 1.5rem;">
+        <div style="font-size:3.5rem; margin-bottom:0.75rem;">✅</div>
+        <h3 id="confirmModalTitle" style="font-family:var(--font-heading); font-size:1.35rem; font-weight:800; margin-bottom:0.5rem;"></h3>
+        <p id="confirmModalDesc" style="font-size:0.9rem; color:var(--text-muted); margin-bottom:1.75rem; line-height:1.6;"></p>
+        
+        <div style="display:flex; flex-direction:column; gap:0.6rem;">
+          <button id="confirmModalActionBtn" class="btn btn-whatsapp btn-pill" style="padding:0.85rem; font-size:0.95rem;"></button>
+          <button id="confirmModalTrackBtn" class="btn btn-primary btn-pill" style="display:none; padding:0.85rem; font-size:0.95rem;">
+            🚚 Track Delivery Status (Live)
+          </button>
+          <button id="confirmModalInvoiceBtn" class="btn btn-outline btn-pill" style="display:none; padding:0.85rem; font-size:0.95rem;">
+            🧾 View GST Tax Invoice
+          </button>
+          <button class="btn btn-outline btn-pill" onclick="closeAllModals()">Close Window</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Mount -->
+  <div id="toastContainer" class="toast-container no-print"></div>
+
+  <!-- JavaScript Scripts -->
+  <script src="products.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
